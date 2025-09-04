@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Feliz cumpleaños, Keidy 🎉 – Equipo Kudzu Partners</title>
+  <style>
+    :root {
+      --bg: #1b1b1b;
+      --bg-secondary: #252525;
+      --card: #2a2a2a;
+      --card-hover: #333333;
+      --text: #ffffff;
+      --text-muted: #a0a0a0;
+      --primary: #ff6b6b;
+      --primary-light: #ff8787;
+      --secondary: #4ecdc4;
+      --secondary-light: #6ed8d0;
+      --accent: #ffe66d;
+      --success: #51cf66;
+      --danger: #ff6b9d;
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-3: linear-gradient(135deg, #4ecdc4 0%, #44a5a0 100%);
+      --shadow: 0 10px 40px rgba(0,0,0,0.5);
+      --shadow-sm: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 230, 109, 0.05) 0%, transparent 50%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      margin-bottom: 40px;
+      position: relative;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gradient-1);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 56px);
+      line-height: 1.2;
+      margin: 20px 0;
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .sub {
+      color: var(--text-muted);
+      font-size: clamp(16px, 2.5vw, 20px);
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .sub strong {
+      color: var(--secondary);
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+      margin: 40px auto;
+      width: 80%;
+      max-width: 600px;
+      border-radius: 2px;
+    }
+
+    /* GRID LAYOUT */
+    .section-title {
+      font-size: 24px;
+      margin: 30px 0 25px;
+      color: var(--secondary);
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* CARDS */
+    .card {
+      position: relative;
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: fadeIn 0.6s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+      background: var(--card-hover);
+    }
+
+    .thumb {
+      height: 200px;
+      background: linear-gradient(135deg, var(--bg-secondary), var(--card));
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .thumb::before {
+      content: '🎬';
+      font-size: 48px;
+      opacity: 0.3;
+      position: absolute;
+    }
+
+    .thumb.locked {
+      filter: blur(8px) brightness(0.5);
+    }
+
+    .thumb.unlocked {
+      filter: none;
+      animation: unlockAnimation 0.5s ease;
+    }
+
+    .meta {
+      padding: 20px;
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .by {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .by::before {
+      content: '👤';
+      opacity: 0.6;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      flex: 1;
+      cursor: pointer;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      background: linear-gradient(135deg, #444, #555);
+      box-shadow: none;
+    }
+
+    .btn.pauseBtn {
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+      box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+    }
+
+    .btn.pauseBtn:hover:not(:disabled) {
+      box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+    }
+
+    /* MEDIA ELEMENTS */
+    video, audio {
+      width: 100%;
+      display: block;
+      background: #000;
+      border-radius: 0 0 20px 20px;
+      margin-top: -4px;
+    }
+
+    /* PASSWORD BANNER */
+    .lock-banner {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(42, 42, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      margin: 20px auto 40px;
+      max-width: 800px;
+      box-shadow: var(--shadow);
+      animation: slideDown 0.5s ease;
+    }
+
+    .lock-banner span {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .lock-banner input {
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-width: 200px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .lock-banner input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+    }
+
+    .tip {
+      color: var(--text-muted);
+      font-size: 14px;
+      width: 100%;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* LOCK OVERLAY */
+    .lock {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 14, 26, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: var(--shadow);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* FOOTER */
+    footer {
+      margin: 60px 0 30px;
+      color: var(--text-muted);
+      font-size: 14px;
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes unlockAnimation {
+      0% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* RESPONSIVE ADJUSTMENTS */
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 15px;
+      }
+
+      .hero {
+        padding: 30px 15px;
+      }
+
+      .lock-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .lock-banner input {
+        width: 100%;
+      }
+
+      .btn {
+        padding: 14px;
+      }
+
+      .grid {
+        gap: 15px;
+      }
+    }
+
+    /* SUCCESS/ERROR STATES */
+    .success {
+      color: var(--success) !important;
+    }
+
+    .error {
+      color: var(--danger) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">🎉 5 de septiembre de 2025</span>
+      <h1>¡Feliz cumpleaños, Keidy!</h1>
+      <p class="sub">
+        Hoy es un día especial para celebrar, sonreír y tomarte un merecido respiro.<br/><br/>
+        <strong>Tu equipo de trabajo te envía un abrazo enorme</strong>, con toda la buena energía 
+        para que sigas recuperándote y brillando como siempre. 💚<br/><br/>
+        ¡Que este nuevo año de vida esté lleno de alegría, salud y momentos inolvidables!
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Password banner -->
+    <div class="lock-banner" id="lockBanner">
+      <span>🔐 Para ver los mensajes, ingresa la contraseña:</span>
+      <input id="pwd" type="password" placeholder="Contraseña" autocomplete="off" />
+      <button class="btn" id="unlockBtn">Desbloquear</button>
+      <span class="tip" id="msg"></span>
+    </div>
+
+    <h2 class="section-title">💝 Mensajes de tu equipo</h2>
+    <section class="grid" id="gallery"></section>
+
+    <footer>
+      Hecho con cariño por tu equipo de Kudzu Partners 💜<br/>
+      Coordinado por Cucho
+    </footer>
+  </div>
+
+  <script>
+    // ================= CONFIGURACIÓN =================
+    const PASSWORD = 'KEIDY-2025';
+
+    // Lista de elementos multimedia
+    const MEDIA = [
+      { 
+        type: 'video', 
+        title: 'Mensaje de Joaquim Virgili', 
+        by: 'Joaquim Virgili', 
+        src: 'https://cdn.example.com/keidy/joaquim-virgili.mp4'
+      },
+      { 
+        type: 'video', 
+        title: 'Mensaje de Diana Gutiérrez', 
+        by: 'Diana Gutiérrez', 
+        src: 'https://cdn.example.com/keidy/diana-gutierrez.mp4'
+      },
+      { 
+        type: 'video', 
+        title: 'Mensaje de Sebastián Urueña', 
+        by: 'Sebastián Urueña', 
+        src: 'https://cdn.example.com/keidy/sebastian-uruena.mp4'
+      },
+      { 
+        type: 'video', 
+        title: 'Mensaje de Juan Restrepo', 
+        by: 'Juan Restrepo', 
+        src: 'https://cdn.example.com/keidy/juan-restrepo.mp4'
+      },
+      { 
+        type: 'video', 
+        title: 'Mensaje de Jhon Cartagena', 
+        by: 'Jhon Cartagena', 
+        src: 'https://cdn.example.com/keidy/jhon-cartagena.mp4'
+      },
+      { 
+        type: 'video', 
+        title: 'Mensaje de Vanesa López', 
+        by: 'Vanesa López', 
+        src: 'https://cdn.example.com/keidy/vanesa-lopez.mp4'
+      },
+      { 
+        type: 'video', 
+        title: 'Mensaje de Carlos Arregoces', 
+        by: 'Carlos Arregoces', 
+        src: 'https://cdn.example.com/keidy/carlos-arregoces.mp4'
+      },
+      { 
+        type: 'video', 
+        title: 'Mensaje de Joan Gómez', 
+        by: 'Joan Gómez', 
+        src: 'https://cdn.example.com/keidy/joan-gomez.mp4'
+      },
+      { 
+        type: 'video', 
+        title: 'Mensaje de Daniel Calderón', 
+        by: 'Daniel Calderón', 
+        src: 'https://cdn.example.com/keidy/daniel-calderon.mp4'
+      }
+    ];
+
+    // ============= LÓGICA DE RENDER =============
+    const gallery = document.getElementById('gallery');
+    let unlocked = false;
+
+    function createCard(item, index) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.style.animationDelay = `${index * 0.1}s`;
+      
+      card.innerHTML = `
+        <div class="thumb locked"></div>
+        <div class="meta">
+          <h3 class="title">${item.title}</h3>
+          <p class="by">${item.by}</p>
+          <div class="controls">
+            <button class="btn playBtn">▶ Reproducir</button>
+            <button class="btn pauseBtn" disabled>⏸ Pausar</button>
+          </div>
+        </div>
+      `;
+
+      // Crear elemento de media
+      const media = document.createElement(item.type);
+      media.src = item.src;
+      media.preload = 'none';
+      media.controls = true;
+      media.style.display = 'none';
+      card.appendChild(media);
+
+      // Overlay de bloqueo
+      const lock = document.createElement('div');
+      lock.className = 'lock';
+      lock.innerHTML = `<span class="chip">🔒 Contenido bloqueado</span>`;
+      card.querySelector('.thumb').appendChild(lock);
+
+      // Controles
+      const playBtn = card.querySelector('.playBtn');
+      const pauseBtn = card.querySelector('.pauseBtn');
+
+      playBtn.addEventListener('click', () => {
+        if (!unlocked) {
+          shakeElement(lock);
+          showMessage('Por favor, ingresa la contraseña primero', 'error');
+          return;
+        }
+        pauseAllMedia(media);
+        media.style.display = 'block';
+        media.play().catch(err => {
+          console.error('Error playing media:', err);
+          showMessage('Error al reproducir el video', 'error');
+        });
+      });
+
+      pauseBtn.addEventListener('click', () => {
+        media.pause();
+      });
+
+      media.addEventListener('play', () => {
+        pauseBtn.disabled = false;
+      });
+
+      media.addEventListener('pause', () => {
+        pauseBtn.disabled = true;
+      });
+
+      media.addEventListener('ended', () => {
+        pauseBtn.disabled = true;
+      });
+
+      // Función para desbloquear esta tarjeta
+      card.unlock = () => {
+        const thumb = card.querySelector('.thumb');
+        thumb.classList.remove('locked');
+        thumb.classList.add('unlocked');
+        const lockOverlay = thumb.querySelector('.lock');
+        if (lockOverlay) {
+          lockOverlay.style.animation = 'fadeOut 0.5s ease';
+          setTimeout(() => lockOverlay.remove(), 500);
+        }
+      };
+
+      card.dataset.locked = 'true';
+      return card;
+    }
+
+    function render() {
+      gallery.innerHTML = '';
+      MEDIA.forEach((item, index) => {
+        gallery.appendChild(createCard(item, index));
+      });
+      
+      // Si ya está desbloqueado, aplicar el desbloqueo
+      if (checkUnlocked()) {
+        unlockAll();
+      }
+    }
+
+    function pauseAllMedia(except) {
+      document.querySelectorAll('video, audio').forEach(media => {
+        if (media !== except) {
+          media.pause();
+        }
+      });
+    }
+
+    function shakeElement(element) {
+      element.style.animation = 'none';
+      setTimeout(() => {
+        element.style.animation = 'pulse 0.5s ease';
+      }, 10);
+    }
+
+    // ============= SISTEMA DE BLOQUEO/DESBLOQUEO =============
+    const unlockBtn = document.getElementById('unlockBtn');
+    const pwdInput = document.getElementById('pwd');
+    const msg = document.getElementById('msg');
+
+    function checkUnlocked() {
+      return localStorage.getItem('keidy_birthday_2025') === 'unlocked';
+    }
+
+    function showMessage(text, type) {
+      msg.textContent = text;
+      msg.className = `tip ${type}`;
+      setTimeout(() => {
+        msg.textContent = '';
+        msg.className = 'tip';
+      }, 3000);
+    }
+
+    function unlock() {
+      const inputPassword = pwdInput.value.trim();
+      
+      if (inputPassword === PASSWORD) {
+        unlocked = true;
+        localStorage.setItem('keidy_birthday_2025', 'unlocked');
+        showMessage('✅ ¡Desbloqueado correctamente!', 'success');
+        unlockAll();
+        
+        // Ocultar el banner después de desbloquear
+        setTimeout(() => {
+          document.getElementById('lockBanner').style.opacity = '0';
+          setTimeout(() => {
+            document.getElementById('lockBanner').style.display = 'none';
+          }, 500);
+        }, 1500);
+      } else {
+        showMessage('❌ Contraseña incorrecta', 'error');
+        pwdInput.value = '';
+        pwdInput.focus();
+      }
+    }
+
+    function unlockAll() {
+      unlocked = true;
+      document.querySelectorAll('.card[data-locked="true"]').forEach(card => {
+        card.unlock();
+        card.dataset.locked = 'false';
+      });
+    }
+
+    // Event listeners
+    unlockBtn.addEventListener('click', unlock);
+    pwdInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        unlock();
+      }
+    });
+
+    // Verificar si ya está desbloqueado al cargar
+    window.addEventListener('load', () => {
+      if (checkUnlocked()) {
+        unlocked = true;
+        document.getElementById('lockBanner').style.display = 'none';
+      }
+      render();
+    });
+
+    // Agregar animación de fade out
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
